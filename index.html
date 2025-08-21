@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Channel Manager Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-youtube"></i> YouTube Channel Manager</h1>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <h2>Add New Channel</h2>
+                <form id="channel-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group">
+                        <label for="channel-name">Channel Name</label>
+                        <input type="text" id="channel-name" placeholder="Enter channel name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="channel-url">Channel URL</label>
+                        <input type="url" id="channel-url" placeholder="https://youtube.com/c/channelname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="channel-niche">Niche/Category</label>
+                        <select id="channel-niche" required>
+                            <option value="">Select a category</option>
+                            <option value="Music">Music</option>
+                            <option value="Gaming">Gaming</option>
+                            <option value="Education">Education</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Food">Food</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" id="submit-btn">Add Channel</button>
+                        <button type="button" id="cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="channels-section">
+                <h2>Your Channels</h2>
+                <div class="search-filter">
+                    <input type="text" id="search-input" placeholder="Search channels...">
+                    <select id="filter-niche">
+                        <option value="">All Categories</option>
+                        <option value="Music">Music</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Education">Education</option>
+                        <option value="Lifestyle">Lifestyle</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Food">Food</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div id="channels-container" class="channels-grid">
+                    <!-- Channel cards will be added here dynamically -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 YouTube Channel Manager Dashboard</p>
+        </footer>
+    </div>
+
+    <!-- Content Funnel Modal -->
+    <div id="content-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Content for <span id="modal-channel-name"></span></h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="content-form">
+                    <input type="hidden" id="content-channel-id">
+                    <input type="hidden" id="content-edit-id">
+                    <div class="form-group">
+                        <label for="content-title">Video Title (max 100 characters)</label>
+                        <input type="text" id="content-title" placeholder="Enter video title" maxlength="100" required>
+                        <span class="char-count" id="title-char-count">0/100</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="content-description">Video Description (max 5000 characters)</label>
+                        <textarea id="content-description" placeholder="Enter video description" rows="3" maxlength="5000" required></textarea>
+                        <span class="char-count" id="description-char-count">0/5000</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="content-tags">Video Tags (comma separated)</label>
+                        <input type="text" id="content-tags" placeholder="tag1, tag2, tag3">
+                    </div>
+                    <div class="form-group">
+                        <label for="content-upload-date">Planned Upload Date</label>
+                        <input type="date" id="content-upload-date" required>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" id="content-submit-btn">Add Content</button>
+                        <button type="button" id="content-cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
